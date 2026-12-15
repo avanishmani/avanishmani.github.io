@@ -2116,3 +2116,57 @@ img {
         grid-template-columns: 1fr;
     }
 }
+
+/* ===========================
+   Portfolio Checklist Updates
+   =========================== */
+.nav-links a.nav-resume-link {
+    color: var(--accent-1);
+    font-weight: 600;
+}
+
+.about-image-mosaic.about-single-portrait {
+    grid-template-columns: 1fr;
+}
+
+.skills-categories {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+}
+
+.soft-skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.soft-skill-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.soft-skill-pill i {
+    color: var(--accent-1);
+    font-size: 18px;
+}
+
+.soft-skill-pill:hover {
+    border-color: var(--border-glow);
+    background: var(--bg-card-hover);
+    transform: translateX(4px);
+}
+
+.project-card-sm .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
