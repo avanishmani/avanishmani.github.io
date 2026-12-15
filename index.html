@@ -27,16 +27,19 @@
 	<!-- ====== Navbar ====== -->
 	<nav class="navbar" id="navbar">
 		<div class="container">
-			<a href="#" class="nav-brand">
+			<a href="#hero" class="nav-brand">
 				<span class="brand-text">A</span><span class="brand-dot">.</span>
 			</a>
 			<div class="nav-links" id="navLinks">
 				<a href="#hero" class="active" data-section="hero">Home</a>
 				<a href="#about" data-section="about">About</a>
-				<a href="#experience" data-section="experience">Experience</a>
 				<a href="#skills" data-section="skills">Skills</a>
 				<a href="#projects" data-section="projects">Projects</a>
 				<a href="#contact" data-section="contact">Contact</a>
+				<a href="https://drive.google.com/file/d/1yH1-tu61Gvme30KS6cz95oxdUf-X6xxs/view?usp=sharing"
+					target="_blank" rel="noopener noreferrer"
+					data-resume-download="https://drive.google.com/uc?export=download&id=1yH1-tu61Gvme30KS6cz95oxdUf-X6xxs"
+					class="nav-resume-link">Resume</a>
 			</div>
 			<button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
 				<span></span><span></span><span></span>
@@ -53,42 +56,21 @@
 		</div>
 		<div class="container">
 			<div class="hero-content">
-				<div class="hero-badge reveal">
-					<span class="pulse-dot"></span>
-					Available for opportunities
-				</div>
-				<p class="hero-greeting reveal reveal-delay-1">Hi, I'm</p>
-				<h1 class="hero-name reveal reveal-delay-1">Avanish Mani<br>Tripathi</h1>
-				<h2 class="hero-title-line reveal reveal-delay-2">
-					<span class="typed-text" id="typedText"></span><span class="typing-cursor" id="cursor">|</span>
+				<h1 class="hero-name reveal">Avanish Mani<br>Tripathi</h1>
+				<h2 class="hero-title-line reveal reveal-delay-1">
+					Hey, I'm a <span class="gradient-text">Backend Software Developer</span>.
 				</h2>
-				<p class="hero-desc reveal reveal-delay-3">
-					Building national-scale backend systems at IRCTC — crafting high-traffic APIs for ship ticketing,
-					food delivery, and digital payments that serve millions.
+				<p class="hero-desc reveal reveal-delay-2">
+					Building scalable Java & Spring Boot backend systems at Ipsator Analytics for national-scale IRCTC
+					platforms.
 				</p>
-				<div class="hero-btns reveal reveal-delay-4">
+				<div class="hero-btns reveal reveal-delay-3">
 					<a href="https://drive.google.com/file/d/1yH1-tu61Gvme30KS6cz95oxdUf-X6xxs/view?usp=sharing"
-						target="_blank" class="btn btn-primary">
+						target="_blank" rel="noopener noreferrer"
+						data-resume-download="https://drive.google.com/uc?export=download&id=1yH1-tu61Gvme30KS6cz95oxdUf-X6xxs"
+						class="btn btn-primary">
 						<i class='bx bx-download'></i> Resume
 					</a>
-					<a href="#projects" class="btn btn-outline">
-						<i class='bx bx-briefcase'></i> View Work
-					</a>
-				</div>
-
-				<div class="hero-stats reveal reveal-delay-5">
-					<div class="hero-stat">
-						<div class="stat-number" data-count="2">0</div>
-						<div class="stat-label">Years Exp</div>
-					</div>
-					<div class="hero-stat">
-						<div class="stat-number" data-count="3">0</div>
-						<div class="stat-label">Live Products</div>
-					</div>
-					<div class="hero-stat">
-						<div class="stat-number" data-text="IRCTC">—</div>
-						<div class="stat-label">National Scale</div>
-					</div>
 				</div>
 			</div>
 
@@ -96,15 +78,12 @@
 				<div class="hero-image-wrapper" id="heroImageWrapper">
 					<div class="hero-image-ring"></div>
 					<div class="hero-image-frame">
-						<img src="./resources/avanish_hero.jpg" alt="Avanish Mani Tripathi standing on ocean rocks">
+						<img src="./resources/avanish.jpg" alt="Avanish Mani Tripathi"
+							style="object-position: center top;">
 					</div>
 					<div class="hero-image-dot dot-1"></div>
 					<div class="hero-image-dot dot-2"></div>
 					<div class="hero-image-dot dot-3"></div>
-					<!-- Floating Badges -->
-					<div class="floating-badge badge-1"><i class='bx bxl-java'></i> Java</div>
-					<div class="floating-badge badge-2"><i class='bx bx-server'></i> Spring Boot</div>
-					<div class="floating-badge badge-3"><i class='bx bx-data'></i> MySQL</div>
 				</div>
 			</div>
 		</div>
@@ -119,18 +98,10 @@
 						scale</span></h2>
 			</div>
 			<div class="about-grid">
-				<div class="about-image-mosaic reveal-left">
+				<div class="about-image-mosaic about-single-portrait reveal-left">
 					<div class="mosaic-main" id="aboutImageCard">
 						<img src="./resources/avanish_about.jpg" alt="Avanish Mani Tripathi">
 						<span class="about-image-label">// avanish.dev</span>
-					</div>
-					<div class="mosaic-side">
-						<div class="mosaic-thumb">
-							<img src="./resources/avanish_beach.jpg" alt="At the beach">
-						</div>
-						<div class="mosaic-thumb">
-							<img src="./resources/avanish_hero.jpg" alt="Ocean view">
-						</div>
 					</div>
 				</div>
 				<div class="about-content reveal-right">
@@ -141,9 +112,9 @@
 						IRCTC Pay.
 					</p>
 					<p>
-						With 2+ years of experience in Java-based systems, I specialize in REST API design, Spring Boot,
-						JPA/Hibernate, and complex business logic implementation. I thrive on building high-traffic
-						systems that serve millions of users reliably.
+						With 2+ years of experience in Java-based systems (having transitioned from Civil Engineering
+						project management into software engineering), I specialize in REST API design, Spring Boot,
+						JPA/Hibernate, and reliable high-traffic backend workflows.
 					</p>
 					<div class="about-highlights">
 						<div class="highlight-pill"><i class='bx bx-code-alt'></i> Java & Spring Boot</div>
@@ -287,12 +258,12 @@
 		<div class="container">
 			<div class="reveal">
 				<span class="section-label">Expertise</span>
-				<h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
-				<p class="section-subtitle">Technologies and tools I work with daily to build scalable systems.</p>
+				<h2 class="section-title">Technical &amp; <span class="gradient-text">Soft Skills</span></h2>
+				<p class="section-subtitle">Core backend technologies alongside collaboration and engineering leadership skills.</p>
 			</div>
 
 			<div class="skills-container">
-				<!-- Skill items as a flat grid -->
+				<!-- Technical Skill items -->
 				<div class="skills-orbit reveal">
 					<div class="skill-item">
 						<div class="skill-icon"><i class='bx bxl-java'></i></div>
@@ -336,7 +307,7 @@
 					</div>
 				</div>
 
-				<!-- Skill categories with animated bars -->
+				<!-- Technical + Soft Skill Category Cards -->
 				<div class="skills-categories reveal">
 					<div class="skill-category-card">
 						<h4><i class='bx bx-server'></i> Core Backend</h4>
@@ -360,7 +331,7 @@
 						</div>
 					</div>
 					<div class="skill-category-card">
-						<h4><i class='bx bx-layer'></i> Systems & Architecture</h4>
+						<h4><i class='bx bx-layer'></i> Systems &amp; Architecture</h4>
 						<div class="skill-bar">
 							<div class="skill-bar-label"><span>Payment Systems</span><span>85%</span></div>
 							<div class="skill-bar-track">
@@ -380,6 +351,17 @@
 							</div>
 						</div>
 					</div>
+					<div class="skill-category-card">
+						<h4><i class='bx bx-group'></i> Soft Skills</h4>
+						<div class="soft-skills-grid">
+							<div class="soft-skill-pill"><i class='bx bx-bulb'></i> Problem Solving</div>
+							<div class="soft-skill-pill"><i class='bx bx-conversation'></i> Clear Communication</div>
+							<div class="soft-skill-pill"><i class='bx bx-git-merge'></i> Cross-Team Collaboration</div>
+							<div class="soft-skill-pill"><i class='bx bx-check-shield'></i> System Ownership</div>
+							<div class="soft-skill-pill"><i class='bx bx-trending-up'></i> Agile Adaptability</div>
+							<div class="soft-skill-pill"><i class='bx bx-user-check'></i> Team Leadership</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -391,7 +373,8 @@
 			<div class="reveal">
 				<span class="section-label">Portfolio</span>
 				<h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-				<p class="section-subtitle">National-scale platforms I've engineered and contributed to.</p>
+				<p class="section-subtitle">Production platforms and deployed web applications I've engineered and
+					contributed to.</p>
 			</div>
 
 			<div class="projects-grid">
@@ -408,7 +391,7 @@
 						<h3>Lakshadweep Ship Ticketing</h3>
 						<p>Engineered backend architecture for real-time ship ticket booking to/from Lakshadweep. Built
 							comprehensive admin modules for seat/berth inventory, voyage scheduling, route management,
-							and emergency quota handling. Supports booking flows for islanders & non-islanders,
+							and emergency quota handling. Supports booking flows for islanders &amp; non-islanders,
 							payments, ship pass issuance, and web check-in.</p>
 						<div class="project-tech-stack">
 							<span>Java</span>
@@ -419,14 +402,15 @@
 							<span>AWS</span>
 						</div>
 						<div class="project-actions">
-							<a href="https://lakshadweep.irctc.co.in" target="_blank" class="project-link">
+							<a href="https://lakshadweep.irctc.co.in" target="_blank" rel="noopener noreferrer"
+								class="project-link">
 								Visit Live Site <i class='bx bx-right-arrow-alt'></i>
 							</a>
 						</div>
 					</div>
 				</div>
 
-				<!-- Row: e-Catering + IRCTC Pay + MARRS Bank -->
+				<!-- Row: e-Catering + IRCTC Pay + Indian Express -->
 				<div class="projects-row">
 					<div class="project-card-sm reveal">
 						<div class="card-image">
@@ -435,16 +419,19 @@
 						</div>
 						<div class="card-body">
 							<h4>IRCTC e-Catering</h4>
-							<p>Designed APIs powering integrations with Zomato, Swiggy, Domino's. Implemented order
+							<p>Designed APIs powering integrations with Zomato, Swiggy, and Domino's. Implemented order
 								processing, real-time availability, and station-based delivery logic.</p>
 							<div class="card-tech">
 								<span>Java</span>
 								<span>Play Framework</span>
 								<span>MySQL</span>
 							</div>
-							<a href="https://www.ecatering.irctc.co.in/" target="_blank" class="project-link">
-								Visit Live Site <i class='bx bx-right-arrow-alt'></i>
-							</a>
+							<div class="project-actions">
+								<a href="https://www.ecatering.irctc.co.in/" target="_blank" rel="noopener noreferrer"
+									class="project-link">
+									Visit Live Site <i class='bx bx-right-arrow-alt'></i>
+								</a>
+							</div>
 						</div>
 					</div>
 
@@ -465,28 +452,39 @@
 								<span>Spring Boot</span>
 								<span>Payment Gateway</span>
 							</div>
-							<a href="https://pay-stage.ipsator.com/admin/" target="_blank" class="project-link">
-								Visit Live Site <i class='bx bx-right-arrow-alt'></i>
-							</a>
+							<div class="project-actions">
+								<a href="https://pay-stage.ipsator.com/admin/" target="_blank" rel="noopener noreferrer"
+									class="project-link">
+									Visit Live Site <i class='bx bx-right-arrow-alt'></i>
+								</a>
+							</div>
 						</div>
 					</div>
 
 					<div class="project-card-sm reveal reveal-delay-2">
 						<div class="card-image">
-							<img src="./resources/marrs_bank.png" alt="MARRS Bank">
+							<img src="./resources/indianExpress.jpg" alt="Indian Express News Portal">
+							<span class="project-live-badge">Live</span>
 						</div>
 						<div class="card-body">
-							<h4>MARRS Bank</h4>
-							<p>RESTful API for an Online Payment Wallet application performing fundamental CRUD
-								operations with user validation.</p>
+							<h4>Indian Express News Portal</h4>
+							<p>Collaborative multi-category digital news portal featuring Politics, Sports,
+								Entertainment, Cities, and Explained editorial sections.</p>
 							<div class="card-tech">
-								<span>Java</span>
-								<span>Spring Boot</span>
-								<span>MySQL</span>
+								<span>HTML5</span>
+								<span>CSS3</span>
+								<span>JavaScript</span>
 							</div>
-							<a href="https://github.com/avanishmani/marrsbank" target="_blank" class="project-link">
-								<i class='bx bxl-github'></i> Source <i class='bx bx-right-arrow-alt'></i>
-							</a>
+							<div class="project-actions">
+								<a href="https://lucent-brioche-d9f023.netlify.app/" target="_blank"
+									rel="noopener noreferrer" class="project-link">
+									Visit Live Site <i class='bx bx-right-arrow-alt'></i>
+								</a>
+								<a href="https://github.com/avanishmani/IndianExpress-Clone" target="_blank"
+									rel="noopener noreferrer" class="project-link">
+									<i class='bx bxl-github'></i> Source
+								</a>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -524,7 +522,9 @@
 					<p>Open for discussions about backend engineering, Java systems, or new opportunities.</p>
 
 					<a href="https://drive.google.com/file/d/1yH1-tu61Gvme30KS6cz95oxdUf-X6xxs/view?usp=sharing"
-						target="_blank" class="btn btn-primary"
+						target="_blank" rel="noopener noreferrer"
+						data-resume-download="https://drive.google.com/uc?export=download&id=1yH1-tu61Gvme30KS6cz95oxdUf-X6xxs"
+						class="btn btn-primary"
 						style="width: 100%; justify-content: center; margin-bottom: 28px;">
 						<i class='bx bx-download'></i> Download Resume
 					</a>
@@ -547,15 +547,16 @@
 						<div class="contact-icon"><i class='bx bxl-github'></i></div>
 						<div class="contact-text">
 							<h4>GitHub</h4>
-							<a href="https://github.com/avanishmani" target="_blank">github.com/avanishmani</a>
+							<a href="https://github.com/avanishmani" target="_blank"
+								rel="noopener noreferrer">github.com/avanishmani</a>
 						</div>
 					</div>
 					<div class="contact-info-item">
 						<div class="contact-icon"><i class='bx bxl-linkedin'></i></div>
 						<div class="contact-text">
 							<h4>LinkedIn</h4>
-							<a href="https://www.linkedin.com/in/imavanishmani/"
-								target="_blank">linkedin.com/in/imavanishmani</a>
+							<a href="https://www.linkedin.com/in/imavanishmani/" target="_blank"
+								rel="noopener noreferrer">linkedin.com/in/imavanishmani</a>
 						</div>
 					</div>
 				</div>
@@ -594,13 +595,13 @@
 	<!-- ====== Footer ====== -->
 	<footer class="footer">
 		<div class="container">
-			<p>© 2026 Designed & built by <a href="https://github.com/avanishmani" target="_blank">Avanish Mani
-					Tripathi</a></p>
+			<p>© 2026 Designed &amp; built by <a href="https://github.com/avanishmani" target="_blank"
+					rel="noopener noreferrer">Avanish Mani Tripathi</a></p>
 			<div class="footer-socials">
-				<a href="https://github.com/avanishmani" target="_blank" title="GitHub"><i
+				<a href="https://github.com/avanishmani" target="_blank" rel="noopener noreferrer" title="GitHub"><i
 						class='bx bxl-github'></i></a>
-				<a href="https://www.linkedin.com/in/imavanishmani/" target="_blank" title="LinkedIn"><i
-						class='bx bxl-linkedin'></i></a>
+				<a href="https://www.linkedin.com/in/imavanishmani/" target="_blank" rel="noopener noreferrer"
+					title="LinkedIn"><i class='bx bxl-linkedin'></i></a>
 				<a href="mailto:avanishmanitripathi@gmail.com" title="Email"><i class='bx bx-envelope'></i></a>
 			</div>
 		</div>
