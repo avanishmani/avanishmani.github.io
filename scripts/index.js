@@ -114,50 +114,51 @@ document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right')
 });
 
 /* ===========================
-   Typing Animation
+   Typing Animation (optional if element exists)
    =========================== */
 const typedTextEl = document.getElementById('typedText');
-const cursorEl = document.getElementById('cursor');
-const phrases = [
-    'Software Developer',
-    'Backend Engineer',
-    'API Architect',
-    'IRCTC Platform Builder',
-    'Java Specialist',
-];
-let phraseIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-let typingSpeed = 80;
+if (typedTextEl) {
+    const phrases = [
+        'Software Developer',
+        'Backend Engineer',
+        'API Architect',
+        'IRCTC Platform Builder',
+        'Java Specialist',
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 80;
 
-function type() {
-    const currentPhrase = phrases[phraseIndex];
+    function type() {
+        const currentPhrase = phrases[phraseIndex];
 
-    if (isDeleting) {
-        typedTextEl.textContent = currentPhrase.substring(0, charIndex - 1);
-        charIndex--;
-        typingSpeed = 40;
-    } else {
-        typedTextEl.textContent = currentPhrase.substring(0, charIndex + 1);
-        charIndex++;
-        typingSpeed = 80;
+        if (isDeleting) {
+            typedTextEl.textContent = currentPhrase.substring(0, charIndex - 1);
+            charIndex--;
+            typingSpeed = 40;
+        } else {
+            typedTextEl.textContent = currentPhrase.substring(0, charIndex + 1);
+            charIndex++;
+            typingSpeed = 80;
+        }
+
+        if (!isDeleting && charIndex === currentPhrase.length) {
+            typingSpeed = 2000;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            typingSpeed = 400;
+        }
+
+        setTimeout(type, typingSpeed);
     }
-
-    if (!isDeleting && charIndex === currentPhrase.length) {
-        typingSpeed = 2000; // pause at end
-        isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        typingSpeed = 400; // pause before next word
-    }
-
-    setTimeout(type, typingSpeed);
+    setTimeout(type, 1000);
 }
-setTimeout(type, 1000);
 
 /* ===========================
-   Animated Counters
+   Animated Counters (optional if stats exist)
    =========================== */
 function animateCounters() {
     document.querySelectorAll('.stat-number[data-count]').forEach((el) => {
@@ -188,17 +189,19 @@ function animateCounters() {
     });
 }
 
-// Trigger counters when hero is visible
-const heroObserver = new IntersectionObserver(
-    (entries) => {
-        if (entries[0].isIntersecting) {
-            animateCounters();
-            heroObserver.disconnect();
-        }
-    },
-    { threshold: 0.5 }
-);
-heroObserver.observe(document.querySelector('.hero-stats'));
+const heroStatsEl = document.querySelector('.hero-stats');
+if (heroStatsEl) {
+    const heroObserver = new IntersectionObserver(
+        (entries) => {
+            if (entries[0].isIntersecting) {
+                animateCounters();
+                heroObserver.disconnect();
+            }
+        },
+        { threshold: 0.5 }
+    );
+    heroObserver.observe(heroStatsEl);
+}
 
 /* ===========================
    3D Tilt Effect on Image
@@ -255,11 +258,9 @@ document.querySelectorAll('.skills-categories').forEach((el) => {
    =========================== */
 document.querySelectorAll('.exp-nav-item').forEach((item) => {
     item.addEventListener('click', () => {
-        // Remove active from all
         document.querySelectorAll('.exp-nav-item').forEach((n) => n.classList.remove('active'));
         document.querySelectorAll('.exp-panel').forEach((p) => p.classList.remove('active'));
 
-        // Set active
         item.classList.add('active');
         const panelId = item.getAttribute('data-exp');
         document.getElementById(panelId).classList.add('active');
@@ -281,9 +282,10 @@ const sectionObserver = new IntersectionObserver(
     (entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
+                const rawId = entry.target.getAttribute('id');
+                const activeSection = rawId === 'experience' ? 'about' : rawId;
                 navLinks.forEach((link) => {
-                    link.classList.toggle('active', link.dataset.section === id);
+                    link.classList.toggle('active', link.dataset.section === activeSection);
                 });
             }
         });
@@ -301,6 +303,23 @@ const navLinksEl = document.getElementById('navLinks');
 navToggle.addEventListener('click', () => navLinksEl.classList.toggle('open'));
 navLinksEl.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => navLinksEl.classList.remove('open'));
+});
+
+/* ===========================
+   Resume Open in New Tab + Auto Download
+   =========================== */
+document.querySelectorAll('[data-resume-download]').forEach((link) => {
+    link.addEventListener('click', () => {
+        const downloadUrl = link.getAttribute('data-resume-download');
+        if (!downloadUrl) return;
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.src = downloadUrl;
+        document.body.appendChild(iframe);
+        setTimeout(() => {
+            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        }, 15000);
+    });
 });
 
 /* ===========================
@@ -330,70 +349,63 @@ themeToggle.addEventListener('click', () => {
 /* ===========================
    GitHub Calendar
    =========================== */
+const calendarEl = document.querySelector('.calendar');
+const githubUsername = 'avanishmani';
+
 if (typeof GitHubCalendar === 'function') {
     const calendarSelector = '.calendar';
-    const username = 'Avanishipsator';
 
-    // 1. Render the graph using the proxy
-    GitHubCalendar(calendarSelector, username, {
+    GitHubCalendar(calendarSelector, githubUsername, {
         responsive: true,
         tooltips: true,
         proxy: (user) => {
             return fetch(`https://api.bloggify.net/gh-calendar/?username=${user}`)
-                .then(r => r.text());
+                .then(r => {
+                    if (!r.ok) throw new Error('Calendar proxy error');
+                    return r.text();
+                });
         }
     }).then(() => {
-        // 2. Fetch raw data from Deno API to manually calculate streaks
-        // (The library fails to parse streaks correctly from newer GitHub layout)
-        fetch(`https://github-contributions-api.deno.dev/${username}.json`)
-            .then(response => response.json())
+        fetch(`https://github-contributions-api.jogruber.de/v4/${githubUsername}?y=last`)
+            .then(response => {
+                if (!response.ok) throw new Error('Contributions API error');
+                return response.json();
+            })
             .then(data => {
-                const total = data.totalContributions;
-                const days = data.contributions.flat(); // Flatten weeks into days
+                const total = (data.total && typeof data.total.lastYear === 'number') ? data.total.lastYear : 0;
+                const days = Array.isArray(data.contributions) ? [...data.contributions] : [];
 
                 let currentStreak = 0;
                 let longestStreak = 0;
                 let tempStreak = 0;
 
-                // Sort days by date to ensure chronological order
                 days.sort((a, b) => new Date(a.date) - new Date(b.date));
 
-                // Process streaks
                 const today = new Date().toISOString().split('T')[0];
-                let reachedToday = false;
 
                 days.forEach(day => {
-                    if (day.contributionCount > 0) {
+                    if (day.count > 0) {
                         tempStreak++;
                         if (tempStreak > longestStreak) longestStreak = tempStreak;
-                    } else {
-                        // If we haven't reached "today" yet, we check for streak break
-                        // Note: We ignore the current day if it's 0 because they might still commit
-                        if (day.date !== today) {
-                            tempStreak = 0;
-                        }
+                    } else if (day.date !== today) {
+                        tempStreak = 0;
                     }
 
                     if (day.date === today) {
-                        reachedToday = true;
                         currentStreak = tempStreak;
                     }
                 });
 
-                // Update the DOM elements directly
                 const statsCols = document.querySelectorAll(`${calendarSelector} .contrib-column`);
                 if (statsCols.length >= 3) {
-                    // Total contributions
                     const totalEl = statsCols[0].querySelector('.contrib-number');
                     if (totalEl) totalEl.textContent = `${total} total`;
 
-                    // Longest streak
                     const longestEl = statsCols[1].querySelector('.contrib-number');
                     const longestRange = statsCols[1].querySelectorAll('.text-muted')[1];
                     if (longestEl) longestEl.textContent = `${longestStreak} days`;
-                    if (longestRange) longestRange.textContent = 'All time';
+                    if (longestRange) longestRange.textContent = 'Last year';
 
-                    // Current streak
                     const currentEl = statsCols[2].querySelector('.contrib-number');
                     const currentRange = statsCols[2].querySelectorAll('.text-muted')[1];
                     if (currentEl) currentEl.textContent = `${currentStreak} days`;
@@ -401,7 +413,13 @@ if (typeof GitHubCalendar === 'function') {
                 }
             })
             .catch(err => console.error('Error fetching contribution stats:', err));
+    }).catch(() => {
+        if (calendarEl) {
+            calendarEl.innerHTML = `<img src="https://ghchart.rshah.org/00d4ff/${githubUsername}" alt="${githubUsername} GitHub Contributions" style="width: 100%; height: auto;" />`;
+        }
     });
+} else if (calendarEl) {
+    calendarEl.innerHTML = `<img src="https://ghchart.rshah.org/00d4ff/${githubUsername}" alt="${githubUsername} GitHub Contributions" style="width: 100%; height: auto;" />`;
 }
 
 /* ===========================
