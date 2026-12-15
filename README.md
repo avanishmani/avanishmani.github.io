@@ -30,7 +30,7 @@ This repository hosts my personal developer portfolio at **[avanishmani.github.i
 
 ## ✨ Key Features & Visuals
 
-- **Hero & Experience Timeline (`#hero`, `#experience`):** Highlights 2+ years of backend engineering across **IRCTC Lakshadweep Ship Ticketing**, **IRCTC e-Catering**, and **IRCTC Pay**, plus interactive role switching.
+- **Hero & Experience Timeline (`#hero`, `#experience`):** Highlights 3+ years of backend engineering across **IRCTC Lakshadweep Ship Ticketing**, **IRCTC e-Catering**, and **IRCTC Pay**, plus interactive role switching.
 - **Technical Skills Showcase (`#skills`):** Visual grid and proficiency breakdown for **Java**, **Spring Boot**, **Play Framework**, **JPA/Hibernate**, **MySQL**, **REST APIs**, **Spring Security**, **Git**, **Maven**, and **AWS**.
 - **Featured Projects (`#projects`):** Showcases production platforms and backend repositories with live links:
   - **Lakshadweep Ship Ticketing** (`https://lakshadweep.irctc.co.in`)
@@ -69,4 +69,5 @@ This repository hosts my personal developer portfolio at **[avanishmani.github.i
 
 **Avanish Mani Tripathi**
 - GitHub: [@avanishmani](https://github.com/avanishmani)
-- Portfolio: [avanishmani.github.io](https://avanishmani.github.io/)
+- LinkedIn: [in/imavanishmani](https://www.linkedin.com/in/imavanishmani/)
+- Email: `avanishmanitripathi@gmail.com`
